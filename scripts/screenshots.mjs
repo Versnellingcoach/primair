@@ -64,13 +64,13 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   // Contact: één onderwerpkeuze, voorkeuze via ?onderwerp=, een keuze opent geen mail
   await page.goto("http://localhost:4321/contact.html?onderwerp=training", { waitUntil: "networkidle" });
   const sel = page.locator("#onderwerp");
-  const mailKnop = page.locator("[data-onderwerp-mail]");
+  const mailKnop = page.locator("[data-onderwerp-mail]:visible");
   check((await sel.inputValue()) === "training", "contact: ?onderwerp=training kiest het onderwerp vooraf");
   check(decodeURIComponent(await mailKnop.getAttribute("href")).includes("opleiden en trainen"), "contact: Mail ons krijgt het onderwerp training");
   const urlVoor = page.url();
   await sel.selectOption("subsidie");
   check(page.url() === urlVoor && decodeURIComponent(await mailKnop.getAttribute("href")).includes("Subsidievraag"), "contact: keuze wijzigt alleen de mailknop");
-  check((await page.locator('main a[href^="mailto:"].btn').count()) === 1, "contact: één mailknop in plaats van zes");
+  check((await page.locator('main a[href^="mailto:"].btn:visible').count()) === 1, "contact: één zichtbare mailknop in plaats van zes");
   // Uitklapblokken met toetsenbord
   await page.goto("http://localhost:4321/aanbod/projecten-versnellen.html", { waitUntil: "networkidle" });
   const sum = page.locator("details.uitklap summary").first();
@@ -108,7 +108,7 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   check(await page.locator("details.uitklap").nth(1).evaluate((d) => d.open), "mobiel: uitklapblok opent met tikken");
   await page.goto("http://localhost:4321/contact.html", { waitUntil: "networkidle" });
   await page.locator("#onderwerp").selectOption("project");
-  check(decodeURIComponent(await page.locator("[data-onderwerp-mail]").getAttribute("href")).includes("Project versnellen"), "mobiel: onderwerp kiezen op /contact");
+  check(decodeURIComponent(await page.locator("[data-onderwerp-mail]:visible").getAttribute("href")).includes("Project versnellen"), "mobiel: onderwerp kiezen op /contact");
   await page.locator(".fab-toggle").tap();
   check(await page.locator("#contactpaneel").isVisible(), "mobiel: contactbolletje opent");
   check(/^mailto:/.test(await page.locator('#contactpaneel a[href^="mailto:"]').getAttribute("href")), "mobiel: mailknop in contactpaneel");

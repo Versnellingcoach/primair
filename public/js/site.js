@@ -88,14 +88,18 @@
   /* Contact: één onderwerpkeuze en één knop "Mail ons". ?onderwerp=<id> kiest vooraf. Een keuze opent nog geen mail. */
   var keuze = document.querySelector("[data-onderwerp-keuze]");
   if (!keuze) return;
-  var links;
-  try { links = JSON.parse(keuze.getAttribute("data-links")); } catch (_) { return; }
   var select = keuze.querySelector("select");
-  var mailKnop = keuze.querySelector("[data-onderwerp-mail]");
-  var standaard = mailKnop.getAttribute("href");
-  function zetLink() { mailKnop.href = links[select.value] || standaard; }
+  var knoppen = keuze.querySelectorAll("[data-onderwerp-mail]");
+  function toonKnop() {
+    var gekozen = select.value;
+    var gevonden = false;
+    knoppen.forEach(function (k) { if (k.getAttribute("data-onderwerp-mail") === gekozen) gevonden = true; });
+    knoppen.forEach(function (k) { k.hidden = k.getAttribute("data-onderwerp-mail") !== (gevonden ? gekozen : ""); });
+  }
   var gevraagd = new URLSearchParams(window.location.search).get("onderwerp");
-  if (gevraagd && links[gevraagd]) select.value = gevraagd;
-  select.addEventListener("change", zetLink);
-  zetLink();
+  if (gevraagd) {
+    for (var i = 0; i < select.options.length; i++) { if (select.options[i].value === gevraagd) { select.selectedIndex = i; break; } }
+  }
+  select.addEventListener("change", toonKnop);
+  toonKnop();
 })();
