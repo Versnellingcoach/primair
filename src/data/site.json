@@ -21,7 +21,8 @@
   "email": "office@silverpower.nl",
   "links": {
     "magazine": "https://publicaties.brabant.nl/brabant-magazine/68/versnellingscoach",
-    "flyer": "https://www.brabant.nl/publish/pages/16480/flyer_versnellingscoach.pdf"
+    "flyer": "https://www.brabant.nl/publish/pages/16480/flyer_versnellingscoach.pdf",
+    "expertisecentrum": "https://expertisecentrumwoningbouw.nl/artikelen/woningbouwplannen-veel-sneller-met-versnellingscoach"
   },
   "_videos": "Video's op de site. Een video verschijnt alleen op productie als toestemming true is. 'coach' koppelt de video aan een profielpagina.",
   "videos": [
