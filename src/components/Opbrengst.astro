@@ -1,0 +1,35 @@
+---
+// "Wat levert versnellen op?": tijdwinst uit één praktijkcase, met een los, fictief rentevoorbeeld.
+// Vervangt de rekentool; het anker #rekentool blijft bestaan voor oude links.
+// Teksten en bedragen: src/data/tijdwinst.json.
+import { contact } from "../data/site";
+import data from "../data/tijdwinst.json";
+const { case: c, rekenvoorbeeld: r } = data;
+---
+<section class="band" id="rekentool" aria-labelledby="opbrengst-titel">
+  <div class="wrap stack-lg">
+    <div class="stack measure">
+      <p class="eyebrow">Uit de praktijk</p>
+      <h2 id="opbrengst-titel">Wat levert versnellen op?</h2>
+      <p>{c.intro}</p>
+    </div>
+    <div class="opbrengst">
+      <div class="opbrengst-case">
+        <p class="eyebrow">Praktijkcase {c.project}, ca. {c.woningen} woningen</p>
+        <ul class="uitkomsten uitkomsten-3">
+          <li class="uitkomst"><span class="uitkomst-label">Met Versnellingscoach</span><span class="uitkomst-waarde num">{c.met}</span><span class="uitkomst-sub">voor {c.fase}</span></li>
+          <li class="uitkomst uitkomst-grijs"><span class="uitkomst-label">Gebruikelijk</span><span class="uitkomst-waarde num">{c.gebruikelijk}</span><span class="uitkomst-sub">volgens {c.bron}</span></li>
+          <li class="uitkomst uitkomst-oranje"><span class="uitkomst-label">Tijdwinst</span><span class="uitkomst-waarde num">{c.tijdwinst}</span><span class="uitkomst-sub">indicatie bij deze case</span></li>
+        </ul>
+        <a class="link-cta self-start" href={`/cases/${c.id}`}>Lees de case {c.project}</a>
+      </div>
+      <div class="opbrengst-reken">
+        <p class="uitkomst-label">{r.label}</p>
+        <p class="uitkomst-waarde num">{r.bedrag} <span>aan rente</span></p>
+        <p>{r.zin}</p>
+        <p class="small muted">{r.aanname}</p>
+      </div>
+    </div>
+    <a class="btn btn-primary self-start" href={contact("project")}>Bespreek uw project</a>
+  </div>
+</section>

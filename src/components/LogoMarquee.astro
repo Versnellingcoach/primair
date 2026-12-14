@@ -7,7 +7,7 @@ import klanten from "../data/klanten.json";
 import { mag } from "../data/site";
 import { logoMaat } from "./logoMaat";
 interface Props { title?: string }
-const { title = "Zij gingen u voor" } = Astro.props;
+const { title = "Opdrachtgevers en partners" } = Astro.props;
 const items = (klanten as { name: string; logo: string | null; toestemming?: boolean }[]).map((k) => {
   const toonLogo = !!k.logo && mag(k);
   return { ...k, toonLogo, maat: toonLogo ? logoMaat(k.logo!) : null };

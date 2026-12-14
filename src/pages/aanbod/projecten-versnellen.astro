@@ -7,7 +7,7 @@ import BrederDanWonen from "../../components/BrederDanWonen.astro";
 import AanbodKaarten from "../../components/AanbodKaarten.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import VideoBand from "../../components/VideoBand.astro";
-import { site, start, mail, videoSchema } from "../../data/site";
+import { site, start, videoSchema } from "../../data/site";
 import luchtfoto from "../../assets/sfeer/woningen-in-aanbouw.jpg";
 const schema = [{
   "@type": "Service",
@@ -19,9 +19,9 @@ const schema = [{
   areaServed: { "@type": "Country", name: "Nederland" },
 }, ...videoSchema("versnellingsdag-west-brabant")];
 ---
-<Base title="Projecten versnellen in 100 of 200 dagen" crumb="Projecten versnellen" schema={schema}
+<Base title="Projecten versnellen in 100 of 200 dagen" crumb="Projecten versnellen" parent={{ href: "/aanbod", label: "Aanbod" }} schema={schema}
   description="Onafhankelijke procesregie bij woningbouw en gebiedsontwikkeling. Na 100 dagen een gebiedsperspectief, na 200 dagen een gedragen ontwikkelvisie.">
-  <PageHead crumb="Projecten versnellen" h1="Projecten versnellen" lead="Onafhankelijke procesregie bij woningbouw en gebiedsontwikkeling. Eén coach, een traject van 100 of 200 dagen. U kiest hoe ver u in één traject wilt komen." image={luchtfoto} imageAlt="Woningen in aanbouw" />
+  <PageHead crumb="Projecten versnellen" parent={{ href: "/aanbod", label: "Aanbod" }} h1="Projecten versnellen" lead="Onafhankelijke procesregie bij woningbouw en gebiedsontwikkeling. Eén coach, een traject van 100 of 200 dagen. U kiest hoe ver u in één traject wilt komen." image={luchtfoto} imageAlt="Woningen in aanbouw" />
 
   <ProbleemOplossing titel="Waar de Versnellingscoach het verschil maakt" />
 
@@ -30,25 +30,37 @@ const schema = [{
       <div class="stack measure">
         <p class="eyebrow">Het traject</p>
         <h2 id="traject">Hoe ver wilt u komen?</h2>
-        <p>U krijgt altijd hetzelfde: een onafhankelijke Versnellingscoach die de samenwerking regisseert en het team helpt besluiten voor te bereiden. Het traject is hetzelfde, de eindstreep verschilt. Begin met 100 dagen en kies daarna of u doorloopt naar 200 dagen. De fases zijn los inzetbaar.</p>
+        <p>Kies hoe ver u in één traject wilt komen. Beide trajecten zijn los inzetbaar: begin met 100 dagen en kies daarna of u doorloopt naar 200 dagen, of start direct met 200 dagen.</p>
       </div>
       <Traject />
       <div class="grid-2">
         <div class="milestone" id="100-dagen">
           <p class="tag">100<small>dagen</small></p>
           <h3>Gebiedsperspectief</h3>
-          <p>Toets de haalbaarheid en maak een gebiedsperspectief waar alle partijen mee verder kunnen. Na 100 dagen weet u of en hoe het project verder kan.</p>
+          <p><strong>Wie doet mee:</strong> de gemeente en de betrokken partners, zoals ontwikkelaar en woningcorporatie, onder regie van de Versnellingscoach.</p>
+          <ol class="stappen">
+            <li>Alle partijen aan tafel en de knelpunten in beeld.</li>
+            <li>Tegelijk toetsen de gemeente en partners de haalbaarheid en werken ze de knelpunten uit.</li>
+            <li>Samen leggen ze vast wat versnelling van ieder vraagt, in een gebiedsperspectief.</li>
+          </ol>
+          <p class="milestone-winst"><strong>Besluit:</strong> gaan we verder, en hoe? Het gebiedsperspectief helpt partijen besluiten over het vervolg, bijvoorbeeld een intentieovereenkomst.</p>
         </div>
         <div class="milestone milestone-dark" id="200-dagen">
           <p class="tag">200<small>dagen</small></p>
           <h3>Ontwikkelvisie</h3>
-          <p>Werk toe naar een gedragen ontwikkelvisie en bereid de bestuurlijke besluitvorming voor.</p>
+          <p><strong>Wie doet mee:</strong> dezelfde partijen, en ook de omgeving wordt betrokken bij de visie.</p>
+          <ol class="stappen">
+            <li>Het gebiedsperspectief groeit uit tot een ontwikkelvisie.</li>
+            <li>Tegelijk betrekken partijen de omgeving bij de visie en bereiden ze de besluitvorming voor.</li>
+            <li>De visie wordt bestuurlijk en in de organisaties verankerd.</li>
+          </ol>
+          <p class="milestone-winst"><strong>Besluit:</strong> een bestuurlijk besluit over de ontwikkelvisie. Daarna kan het project de reguliere procedures in, bijvoorbeeld met een anterieure overeenkomst.</p>
         </div>
       </div>
+      <p class="note">De rolverdeling verschilt per opdracht. Zoekt u daarnaast projectleiding of inhoudelijke expertise? Dat bespreken we graag in een aparte afspraak.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href={start.href}>{start.label}</a>
-        <a class="btn btn-secondary" href={mail("Welk traject past bij ons project?")}>Welk traject past: 100 of 200 dagen?</a>
-        <a class="link-cta" href="/#rekentool">Bereken de besparing voor uw project</a>
+        <a class="link-cta" href="/#rekentool">Bekijk het voorbeeld: wat levert versnellen op?</a>
       </div>
     </div>
   </section>

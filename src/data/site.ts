@@ -21,6 +21,11 @@ export interface Coach {
 export const coaches = coachData as Coach[];
 export const cases = caseData as Array<Record<string, any>>;
 
+/** Heeft een coach iets om te tonen op een eigen profielpagina (tekst, projecten of video)? */
+export const heeftProfiel = (c: Coach) =>
+  !!(c.intro || c.achtergrond || c.quote || c.expertise.length || c.projecten.length
+    || cases.some((x) => x.coach === c.slug) || site.videos.some((v) => v.coach === c.slug && mag(v)));
+
 /** Hoofdactie op de hele site: naar de contactpagina. */
 export const start = { href: "/contact", label: "Start de versnelling" };
 export const telHref = "tel:" + site.phone.e164;
@@ -28,13 +33,30 @@ export const telHref = "tel:" + site.phone.e164;
 /** De drie onderdelen van het aanbod (volgorde en teksten in aanbod.json). */
 export const aanbod = aanbodData.map((a) => ({ ...a, href: `/aanbod/${a.id}` }));
 
-export const nav: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
-  { href: "/aanbod", label: "Aanbod", sub: aanbod.map((a) => ({ href: a.href, label: a.naam })) },
-  { href: "/cases", label: "Cases" },
-  { href: "/subsidie", label: "Subsidie" },
+/** Subsidieadvies hoort bij het aanbod (menu en kruimelpad), maar houdt het adres /subsidie. */
+export const subsidieadvies = { href: "/subsidie", label: "Subsidieadvies" };
+
+export const nav: { href: string; label: string; sub?: { href: string; label: string }[]; ook?: string[] }[] = [
+  { href: "/aanbod", label: "Aanbod", sub: [...aanbod.map((a) => ({ href: a.href, label: a.naam })), subsidieadvies], ook: [subsidieadvies.href] },
+  { href: "/cases", label: "Praktijkvoorbeelden" },
   { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];
+
+/**
+ * Onderwerpen op /contact. Met /contact?onderwerp=<id> staat een onderwerp vooraf gekozen.
+ * Een keuze opent nog geen mail; dat doet pas de knop "Mail ons".
+ */
+export const onderwerpen: { id: string; label: string; subject: string; body?: string }[] = [
+  { id: "kennismaking", label: "Kennismaking", subject: "Kennismaking Versnellingscoach", body: "Beste Versnellingscoach,\n\nIk wil graag kennismaken.\n\nOrganisatie:\nWaar gaat het om (project, organisatie of training):\nKorte toelichting:\nTelefoonnummer:\n" },
+  { id: "project", label: "Een project versnellen: 100 of 200 dagen?", subject: "Project versnellen: welk traject past?" },
+  { id: "organisatie", label: "Onze organisatie versterken", subject: "Organisatie versterken" },
+  { id: "training", label: "Opleiden en trainen voor ons team", subject: "Mogelijkheden opleiden en trainen" },
+  { id: "subsidie", label: "Subsidieadvies", subject: "Subsidievraag", body: "Beste Versnellingscoach,\n\nWij willen graag weten welke landelijke of provinciale ondersteuning past bij ons project.\n\nOrganisatie en provincie:\nProject of vraag:\nTelefoonnummer:\n" },
+  { id: "anders", label: "Een andere ruimtelijke opgave", subject: "Versnelling van een andere ruimtelijke opgave" },
+];
+/** Link naar de contactpagina met een vooraf gekozen onderwerp. */
+export const contact = (onderwerp?: string) => (onderwerp ? `/contact?onderwerp=${onderwerp}` : "/contact");
 
 export const kennismakingBody = "Beste Versnellingscoach,\n\nIk wil graag kennismaken.\n\nOrganisatie:\nWaar gaat het om (project, organisatie of training):\nKorte toelichting:\nTelefoonnummer:\n";
 

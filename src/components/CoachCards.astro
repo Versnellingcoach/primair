@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { coaches } from "../data/site";
+import { coaches, heeftProfiel, start } from "../data/site";
 
 const images = import.meta.glob<{ default: ImageMetadata }>("../assets/coaches/*.jpg", { eager: true });
 const coachImage = (slug: string) => {
@@ -12,12 +12,12 @@ const coachImage = (slug: string) => {
 ---
 <div class="team-grid">
   {coaches.map((c) => (
-    <a class="coach-kaart" href={`/team/${c.slug}`}>
+    <a class="coach-kaart" href={heeftProfiel(c) ? `/team/${c.slug}` : start.href}>
       <Picture class="coach-foto" src={coachImage(c.slug)} alt={c.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 92vw, 360px" formats={["avif", "webp"]} loading="lazy" />
       <span class="coach-info">
         <strong>{c.name}</strong>
         <span class="role">{c.role}</span>
-        <span class="link-cta">Lees over {c.name}</span>
+        <span class="link-cta">{heeftProfiel(c) ? `Lees over ${c.name}` : "Neem contact op"}</span>
       </span>
     </a>
   ))}

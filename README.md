@@ -18,12 +18,12 @@ Website van Versnellingscoach, een merk van Silver Power. Gebouwd met [Astro](ht
 | Cases (met `"detail": true` krijgt een case een eigen pagina) | `src/data/cases.json` |
 | Profieltekst coaches (intro, achtergrond, expertise, projecten, quote, LinkedIn) | `src/data/coaches.json` |
 | Drie onderdelen van het aanbod (kaarten, menu, footer) | `src/data/aanbod.json` |
-| Tijdwinst uit de praktijk (rekentool; enige algemene tijdwinstclaim) | `src/data/tijdwinst.json` |
-| Regelingen en kennisbronnen op /subsidie (landelijk, provinciaal, kennis) | `src/data/regelingen.json` |
-| Toepassingsgebieden "Meer dan woningbouw" (uitklapbaar) | `src/data/toepassingen.json` |
+| Blok "Wat levert versnellen op?" op home: praktijkcase en rekenvoorbeeld (enige tijdwinstclaim) | `src/data/tijdwinst.json` |
+| Bronlinks op /subsidie (subsidieadvies: landelijk, provinciaal, kennis; geen bedragen of termijnen) | `src/data/regelingen.json` |
+| Toepassingsgebieden "Meer dan woningbouw" (uitklapbaar zodra opgave én bijdrage zijn ingevuld) | `src/data/toepassingen.json` |
 | Credits onderaan (Silver Power, Van Gestel Digitaal) | `src/data/site.json` → `credits` |
-| Opleiden en trainen (status `beschikbaar` of `in-ontwikkeling`) | `src/data/trainingen.json` |
-| Woningstaffels, bedragen en aannames van de rekentool | `src/data/staffel.json` |
+| Concepten trainingsvormen (nu niet gepubliceerd) | `src/data/trainingen.json` |
+| Onderwerpen van de keuzelijst op /contact (`?onderwerp=` kiest vooraf) | `src/data/site.ts` → `onderwerpen` |
 | Teksten per pagina | `src/pages/*.astro` |
 | Kleuren, lettertype, opmaak | `src/styles/global.css` |
 | Security headers | `vercel.json` |
@@ -34,7 +34,7 @@ Een coach toevoegen: zet een portret als `src/assets/coaches/<slug>.jpg` en voeg
 
 ## Invulblokken
 
-Waar nog content ontbreekt, staat een oranje gestippeld blok met **Plaatsen tekst** of **Plaatsen foto** en een korte uitleg wat er moet komen. Vul de bijbehorende velden in de data-bestanden; het blok verdwijnt dan vanzelf. `npm run check` meldt per pagina hoeveel invulblokken er nog staan.
+Lege velden worden niet getoond: een profiel- of caseonderdeel verschijnt pas als het bijbehorende veld in de data-bestanden is ingevuld. `npm run check` faalt als er toch nog een invulblok ("Plaatsen tekst" / "Plaatsen foto") op de site staat. Een coach zonder profieltekst, projecten of video krijgt op /team een kaart met een link naar Contact.
 
 ## Beeld zonder bevestigde toestemming
 

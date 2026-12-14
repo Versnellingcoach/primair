@@ -2,24 +2,29 @@
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import ContactLines from "../components/ContactLines.astro";
-import { site, mail, kennismaking } from "../data/site";
+import { site, mail, onderwerpen } from "../data/site";
+// Eén onderwerpkeuze en één knop "Mail ons". Zonder JavaScript opent de knop een algemene mail.
+// Met /contact?onderwerp=<id> (bijv. training of subsidie) staat het onderwerp vooraf gekozen.
+// Een keuze opent nog geen mail; pas de knop doet dat.
+const links = Object.fromEntries(onderwerpen.map((o) => [o.id, mail(o.subject, o.body)]));
+const standaard = mail("Vraag via de website");
 ---
 <Base title="Contact" crumb="Contact" description={`Neem contact op voor uw project, uw organisatie of uw team. Bel ${site.phone.display} of mail ${site.email}.`}>
   <PageHead crumb="Contact" h1="Start de versnelling" lead="Bel direct of mail kort waar u staat: met uw project, uw organisatie of uw team. Dan plannen we een kennismaking." />
   <section class="band" aria-label="Contactgegevens">
     <div class="wrap grid-2">
       <ContactLines />
-      <div class="stack">
-        <h2 class="h-card">Kies uw onderwerp</h2>
-        <p class="muted">Elke knop opent een e-mail met een passend onderwerp.</p>
-        <div class="stack-s">
-          <a class="btn btn-primary" href={kennismaking}>Mail ons voor een kennismaking</a>
-          <a class="btn btn-secondary" href={mail("Project versnellen: welk traject past?")}>Een project versnellen: 100 of 200 dagen?</a>
-          <a class="btn btn-secondary" href={mail("Organisatie versterken")}>Onze organisatie versterken</a>
-          <a class="btn btn-secondary" href={mail("Mogelijkheden opleiden en trainen")}>Opleiden en trainen voor ons team</a>
-          <a class="btn btn-secondary" href={mail("Subsidie en ondersteuning")}>Subsidie en ondersteuning</a>
-          <a class="btn btn-secondary" href={mail("Versnelling van een andere ruimtelijke opgave")}>Een andere ruimtelijke opgave</a>
+      <div class="stack" data-onderwerp-keuze data-links={JSON.stringify(links)}>
+        <h2 class="h-card">Mail ons</h2>
+        <div class="field">
+          <label for="onderwerp">Waar gaat uw vraag over?</label>
+          <select id="onderwerp" class="select" name="onderwerp">
+            <option value="">Maak een keuze (optioneel)</option>
+            {onderwerpen.map((o) => <option value={o.id}>{o.label}</option>)}
+          </select>
         </div>
+        <a class="btn btn-primary self-start" href={standaard} data-onderwerp-mail>Mail ons</a>
+        <p class="small muted">De knop opent uw e-mailprogramma met het gekozen onderwerp. Er wordt niets via de website verstuurd.</p>
       </div>
     </div>
   </section>

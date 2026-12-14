@@ -17,7 +17,7 @@ const nl = new Intl.NumberFormat("nl-NL");
       {!limit && <p>{c.tekst}</p>}
       {!limit && c.partners && <p class="small muted">Met {c.partners}</p>}
       {c.detail
-        ? <a class="link-cta" href={`/cases/${c.id}`}>Lees de case</a>
+        ? <a class="link-cta" href={`/cases/${c.id}`}>Lees de case<span class="sr-only"> {c.project}</span></a>
         : !limit && <ExtLink href={site.links.magazine} class="link-cta">Lees het interview</ExtLink>}
     </article>
   ))}

@@ -1,13 +1,13 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-interface Props { crumb: string; h1: string; lead?: string; image?: ImageMetadata; imageAlt?: string }
-const { crumb, h1, lead, image, imageAlt = "" } = Astro.props;
+interface Props { crumb: string; parent?: { href: string; label: string }; h1: string; lead?: string; image?: ImageMetadata; imageAlt?: string }
+const { crumb, parent, h1, lead, image, imageAlt = "" } = Astro.props;
 ---
 <section class={image ? "page-head has-image" : "page-head"}>
   <div class="wrap">
     <div class="stack">
-      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{crumb}</span></nav>
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span> </>}<span aria-current="page">{crumb}</span></nav>
       <h1>{h1}</h1>
       {lead && <p class="lead">{lead}</p>}
     </div>

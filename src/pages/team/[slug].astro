@@ -3,7 +3,6 @@ import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import Placeholder from "../../components/Placeholder.astro";
 import ExtLink from "../../components/ExtLink.astro";
 import VideoBand from "../../components/VideoBand.astro";
 import { coaches, cases, orgId, site, videoSchema, type Coach } from "../../data/site";
@@ -16,6 +15,9 @@ const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/coache
 const foto = images[`../../assets/coaches/${coach.slug}.jpg`].default;
 const coachCases = cases.filter((x) => x.coach === coach.slug);
 const coachVideos = site.videos.filter((v) => v.coach === coach.slug).map((v) => v.id);
+// Alleen ingevulde onderdelen tonen; zonder profieltekst blijft het bij foto, naam, rol, projecten en video.
+const projecten = coach.projecten.length > 0 || coachCases.length > 0;
+const heeftInhoud = !!(coach.achtergrond || coach.quote || coach.expertise.length || projecten);
 const schema = [{
   "@type": "Person",
   "@id": `${site.url}/team/${coach.slug}#persoon`,
@@ -36,40 +38,38 @@ const schema = [{
         <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/team">Team</a> <span aria-hidden="true">/</span> <span aria-current="page">{coach.name}</span></nav>
         <h1>{coach.name}</h1>
         <p class="profiel-rol">{coach.role}</p>
-        {coach.intro ? <p class="lead">{coach.intro}</p> : <Placeholder label="korte intro (3 à 4 zinnen)" hint="Wie is deze coach en wat maakt hem of haar sterk als versneller? Schrijf in de derde persoon of in de ik-vorm, maar consequent voor alle coaches." />}
+        {coach.intro && <p class="lead">{coach.intro}</p>}
         {coach.linkedin && <ExtLink href={coach.linkedin} class="link-cta self-start">Bekijk het LinkedIn-profiel</ExtLink>}
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap grid-2">
-      <div class="stack">
-        <h2 class="h-card">Achtergrond</h2>
-        {coach.achtergrond ? <p>{coach.achtergrond}</p> : <Placeholder label="achtergrond (ca. 80 woorden)" hint="Opleiding, eerdere functies en hoe deze coach in de ruimtelijke ontwikkeling terechtkwam. Noem bij voorkeur bekende organisaties of type opdrachtgevers." />}
-
-        <h2 class="h-card">Waarom ik versnel</h2>
-        {coach.quote ? <blockquote class="quote"><p>“{coach.quote}”</p></blockquote> : <Placeholder label="persoonlijke quote (1 à 2 zinnen)" hint="Wat drijft deze coach? Bijvoorbeeld: wat geeft de meeste voldoening in een traject?" />}
+  {heeftInhoud && (
+    <section class="band">
+      <div class="wrap grid-2">
+        {(coach.achtergrond || coach.quote) && (
+          <div class="stack">
+            {coach.achtergrond && <><h2 class="h-card">Achtergrond</h2><p>{coach.achtergrond}</p></>}
+            {coach.quote && <><h2 class="h-card">Waarom ik versnel</h2><blockquote class="quote"><p>“{coach.quote}”</p></blockquote></>}
+          </div>
+        )}
+        {(coach.expertise.length > 0 || projecten) && (
+          <div class="stack">
+            {coach.expertise.length > 0 && <><h2 class="h-card">Expertise</h2><ul class="tags">{coach.expertise.map((e) => <li>{e}</li>)}</ul></>}
+            {projecten && (
+              <>
+                <h2 class="h-card">Projecten</h2>
+                <ul class="list">
+                  {coachCases.map((x) => <li><a href={x.detail ? `/cases/${x.id}` : "/cases"}>{x.project}</a>, {x.plaats}</li>)}
+                  {coach.projecten.map((p) => <li>{p}</li>)}
+                </ul>
+              </>
+            )}
+          </div>
+        )}
       </div>
-      <div class="stack">
-        <h2 class="h-card">Expertise</h2>
-        {coach.expertise.length
-          ? <ul class="tags">{coach.expertise.map((e) => <li>{e}</li>)}</ul>
-          : <Placeholder label="expertise in 4 à 6 trefwoorden" hint="Bijvoorbeeld: procesregie, gebiedsontwikkeling, anterieure overeenkomsten, participatie, bestuurlijke advisering." />}
-
-        <h2 class="h-card">Projecten</h2>
-        {coach.projecten.length || coachCases.length ? (
-          <ul class="list">
-            {coachCases.map((x) => <li><a href={x.detail ? `/cases/${x.id}` : "/cases"}>{x.project}</a>, {x.plaats}</li>)}
-            {coach.projecten.map((p) => <li>{p}</li>)}
-          </ul>
-        ) : null}
-        {coach.projecten.length === 0 && <Placeholder label="1 à 3 projecten" hint="Projectnaam, gemeente en in één zin de rol of het resultaat." />}
-
-        <Placeholder soort="foto" label={`${coach.name} aan het werk: aan tafel met partijen of op een bouwlocatie (liggend, 4:3)`} />
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   {coachVideos.map((id) => <VideoBand id={id} achtergrond="zand" eyebrow={`${coach.name} in beeld`} />)}
 

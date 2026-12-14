@@ -1,9 +1,13 @@
 ---
-// Meer dan woningbouw: toepassingsgebieden als uitklapblokken (details/summary).
-// Teksten in src/data/toepassingen.json; zonder bevestigde tekst verschijnt de algemene toelichting.
-import { start, mail } from "../data/site";
+// Meer dan woningbouw: toepassingsgebieden met een bevestigde toelichting als uitklapblok (details/summary).
+// Een gebied krijgt pas een eigen uitklapblok als 'opgave' én 'bijdrage' in src/data/toepassingen.json zijn ingevuld;
+// de overige gebieden staan samen in één regel.
+import { contact } from "../data/site";
 import data from "../data/toepassingen.json";
 const gebieden = data.gebieden as { id: string; naam: string; opgave: string | null; bijdrage: string | null }[];
+const uitgewerkt = gebieden.filter((g) => g.opgave && g.bijdrage);
+const overig = gebieden.filter((g) => !(g.opgave && g.bijdrage)).map((g) => g.naam.toLowerCase());
+const opsomming = overig.length > 1 ? `${overig.slice(0, -1).join(", ")} en ${overig.at(-1)}` : overig[0];
 ---
 <section class="band sand" id="breder" aria-labelledby="breder-titel">
   <div class="wrap grid-2">
@@ -11,26 +15,19 @@ const gebieden = data.gebieden as { id: string; naam: string; opgave: string | n
       <p class="eyebrow">Meer dan woningbouw</p>
       <h2 id="breder-titel">Wonen is ons vertrekpunt. De aanpak werkt voor elk ruimtelijk dossier.</h2>
       <p>Dezelfde aanpak brengt ook andere gebiedsontwikkelingen in beweging. Overal waar gemeente, markt en maatschappelijke partners samen een plan moeten maken, kan een Versnellingscoach de regie nemen.</p>
-      <p class="small muted">Klik op een onderwerp voor een korte toelichting.</p>
-      <a class="link-cta self-start" href={start.href}>Bespreek uw ruimtelijke opgave</a>
+      <a class="link-cta self-start" href={contact("anders")}>Bespreek uw ruimtelijke opgave</a>
     </div>
     <div class="uitklap-lijst">
-      {gebieden.map((g) => (
+      {uitgewerkt.map((g) => (
         <details class="uitklap" id={`toepassing-${g.id}`}>
           <summary>{g.naam}</summary>
           <div class="uitklap-inhoud">
-            {g.opgave ? (
-              <>
-                <p><strong>De opgave.</strong> {g.opgave}</p>
-                {g.bijdrage && <p><strong>Wat de coach doet.</strong> {g.bijdrage}</p>}
-              </>
-            ) : (
-              <p>{data.algemeen}</p>
-            )}
-            <a class="link-cta self-start small" href={mail(`Versnelling: ${g.naam.toLowerCase()}`)}>Bespreek uw opgave</a>
+            <p><strong>De opgave.</strong> {g.opgave}</p>
+            <p><strong>Wat de coach doet.</strong> {g.bijdrage}</p>
           </div>
         </details>
       ))}
+      {opsomming && <p class="small">Ook bij {opsomming} {data.algemeen.replace(/^Ook hier /, "")}</p>}
     </div>
   </div>
 </section>

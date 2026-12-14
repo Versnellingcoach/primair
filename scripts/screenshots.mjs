@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync } from "node:fs";
 
-const pages = (process.env.PAGES || "index,aanbod,aanbod/projecten-versnellen,aanbod/organisaties-versterken,aanbod/opleiden-en-trainen,subsidie,contact,cases,team/paul").split(",");
+const pages = (process.env.PAGES || "index,aanbod,aanbod/projecten-versnellen,aanbod/organisaties-versterken,aanbod/opleiden-en-trainen,subsidie,contact,cases,cases/rucphen-noordwest,cases/blossem,team,team/paul,team/nora").split(",");
 const viewports = [
   { name: "desktop", width: 1280, height: 800 },
   { name: "mobiel", width: 390, height: 844 },
@@ -42,7 +42,7 @@ for (const vp of viewports) {
   await ctx.close();
 }
 
-// Interactietests: menu, submenu, uitklapblokken, rekentool, bel- en mailknoppen en doorverwijzingen.
+// Interactietests: menu, submenu, uitklapblokken, praktijkvoorbeeld, onderwerpkeuze op /contact, bel- en mailknoppen en doorverwijzingen.
 const fouten = [];
 const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${wat}`); if (!ok) fouten.push(wat); };
 {
@@ -57,27 +57,29 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   await page.locator(".nav-groep > a").hover();
   check(await page.locator(".nav-sub").isVisible(), "desktop: submenu opent bij hover");
   check((await page.locator(".aanbod-kaart").count()) === 3, "homepage: drie aanbodkaarten");
-  // Rekentool
-  const calc = page.locator("[data-calc]");
-  const eerst = await calc.locator("[data-calc-out]").textContent();
-  await calc.locator('input[value="1-10"]').check({ force: true });
-  const na = await calc.locator("[data-calc-out]").textContent();
-  const href = decodeURIComponent(await calc.locator("[data-calc-mail]").getAttribute("href"));
-  check(eerst !== na && /15\.000/.test(na), `rekentool: uitkomst wisselt per staffel (${eerst} → ${na})`);
-  check(href.includes("Aantal woningen: 1 tot 10 woningen") && href.includes("Tijdwinst uit de praktijk"), "rekentool: mail bevat gekozen staffel, indicatie en tijdwinst");
-  await page.keyboard.press("Tab");
-  await calc.locator('input[value="1-10"]').focus();
-  await page.keyboard.press("ArrowRight");
-  check((await calc.locator('input[name="staffel"]:checked').getAttribute("value")) === "11-25", "rekentool: staffel kiezen met pijltjestoetsen");
-  check(/^tel:\+31/.test(await calc.locator('a[href^="tel:"]').getAttribute("href")), "rekentool: belknop");
+  // Wat levert versnellen op? (vervangt de rekentool; anker #rekentool blijft)
+  check(await page.locator("#rekentool").count() === 1, "homepage: anker #rekentool bestaat nog");
+  check((await page.locator("#rekentool a.btn").getAttribute("href")) === "/contact?onderwerp=project", "praktijkvoorbeeld: knop Bespreek uw project naar Contact");
+  check(await page.locator("[data-calc], [data-placeholder], .ph-inline").count() === 0, "homepage: geen rekentool of invulblokken meer");
+  // Contact: één onderwerpkeuze, voorkeuze via ?onderwerp=, een keuze opent geen mail
+  await page.goto("http://localhost:4321/contact.html?onderwerp=training", { waitUntil: "networkidle" });
+  const sel = page.locator("#onderwerp");
+  const mailKnop = page.locator("[data-onderwerp-mail]");
+  check((await sel.inputValue()) === "training", "contact: ?onderwerp=training kiest het onderwerp vooraf");
+  check(decodeURIComponent(await mailKnop.getAttribute("href")).includes("opleiden en trainen"), "contact: Mail ons krijgt het onderwerp training");
+  const urlVoor = page.url();
+  await sel.selectOption("subsidie");
+  check(page.url() === urlVoor && decodeURIComponent(await mailKnop.getAttribute("href")).includes("Subsidievraag"), "contact: keuze wijzigt alleen de mailknop");
+  check((await page.locator('main a[href^="mailto:"].btn').count()) === 1, "contact: één mailknop in plaats van zes");
   // Uitklapblokken met toetsenbord
   await page.goto("http://localhost:4321/aanbod/projecten-versnellen.html", { waitUntil: "networkidle" });
   const sum = page.locator("details.uitklap summary").first();
   await sum.focus();
   await page.keyboard.press("Enter");
   check(await page.locator("details.uitklap").first().evaluate((d) => d.open), "uitklapblok opent met Enter");
-  await page.locator("details.uitklap summary").nth(3).click();
-  check(await page.locator("details.uitklap").nth(3).evaluate((d) => d.open), "uitklapblok opent met klik");
+  await page.locator("details.uitklap summary").nth(1).click();
+  check(await page.locator("details.uitklap").nth(1).evaluate((d) => d.open), "uitklapblok opent met klik");
+  check((await page.locator("details.uitklap").count()) === 2, "meer dan woningbouw: alleen uitgewerkte terreinen als uitklapblok");
   // Doorverwijzing met anker
   await page.goto("http://localhost:4321/aanpak.html#breder");
   await page.waitForURL(/projecten-versnellen/);
@@ -104,9 +106,9 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   await page.goto("http://localhost:4321/aanbod/projecten-versnellen.html#breder", { waitUntil: "networkidle" });
   await page.locator("details.uitklap summary").nth(1).tap();
   check(await page.locator("details.uitklap").nth(1).evaluate((d) => d.open), "mobiel: uitklapblok opent met tikken");
-  await page.goto("http://localhost:4321/index.html#rekentool", { waitUntil: "networkidle" });
-  await page.locator(".staffels .segment-optie").nth(5).tap();
-  check(/40\.000/.test(await page.locator("[data-calc-out]").textContent()), "mobiel: staffel kiezen met tikken");
+  await page.goto("http://localhost:4321/contact.html", { waitUntil: "networkidle" });
+  await page.locator("#onderwerp").selectOption("project");
+  check(decodeURIComponent(await page.locator("[data-onderwerp-mail]").getAttribute("href")).includes("Project versnellen"), "mobiel: onderwerp kiezen op /contact");
   await page.locator(".fab-toggle").tap();
   check(await page.locator("#contactpaneel").isVisible(), "mobiel: contactbolletje opent");
   check(/^mailto:/.test(await page.locator('#contactpaneel a[href^="mailto:"]').getAttribute("href")), "mobiel: mailknop in contactpaneel");

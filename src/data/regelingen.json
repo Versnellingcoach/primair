@@ -1,5 +1,5 @@
 {
-  "_toelichting": "Subsidie- en ondersteuningsmogelijkheden op /subsidie. Alleen officiële bronnen (Rijk, RVO, provincies, overheid.nl). Controleer elk kwartaal status en links en werk 'gecontroleerd' bij. 'begeleiding' zegt of de regeling inzet van begeleiding of expertise kan ondersteunen: ja, nee of beperkt. Met 'vraagProvincie': true toont de kaart 'Vraag het uw provincie' en een link naar het woningbouwloket.",
+  "_toelichting": "Bronnen op /subsidie (subsidieadvies, besluit S01 van 11 december 2026). De pagina toont per regeling alleen naam, organisatie of provincie en een link naar de officiële bron, zonder bedragen, termijnen of statussen; die verouderen snel. De velden voorWie, begeleiding, begeleidingTekst en status zijn interne werkinformatie voor het adviesgesprek en worden niet getoond. Alle provincies worden gelijk behandeld. Controleer elk kwartaal of de links nog kloppen en werk 'gecontroleerd' bij.",
   "gecontroleerd": "23 november 2026",
   "landelijk": [
     {
@@ -15,7 +15,7 @@
     {
       "naam": "Programma Uitvoeringskracht Woningbouw",
       "organisatie": "Rijk met VNG, IPO, Platform31, RVO, Aedes en NEPROM",
-      "wat": "Extra capaciteit en kennis voor gemeenten en provincies in 2026 tot en met 2029. Provincies richten met steun van het Rijk één centraal punt in waar gemeenten zich kunnen melden voor kennis of capaciteit.",
+      "wat": "Extra capaciteit en kennis voor gemeenten en provincies. Provincies richten met steun van het Rijk één centraal punt in waar gemeenten zich kunnen melden voor kennis of capaciteit.",
       "voorWie": "Gemeenten en provincies.",
       "begeleiding": "beperkt",
       "begeleidingTekst": "Gericht op capaciteit en deskundigheid bij gemeenten. Hoe gemeenten daar gebruik van kunnen maken, is nog niet uitgewerkt.",
@@ -99,8 +99,7 @@
       "begeleiding": "ja",
       "begeleidingTekst": "Voor de inzet van extra personele capaciteit gericht op ondersteuning en expertise in de voorfase van woningbouw.",
       "status": "Het aanvraagtijdvak van 2026 liep van 15 april tot 1 juli 2026. Kosten moeten uiterlijk 31 december 2026 zijn gemaakt.",
-      "url": "https://lokaleregelgeving.overheid.nl/CVDR737778",
-      "brabantRoute": true
+      "url": "https://lokaleregelgeving.overheid.nl/CVDR737778"
     },
     {
       "provincie": "Noord-Holland",
@@ -153,7 +152,7 @@
     {
       "naam": "Nationaal Expertisecentrum Woningbouw",
       "organisatie": "VNG en Platform31, betaald door het Rijk",
-      "wat": "Centrale plek voor praktijkkennis, werkwijzen en instrumenten om woningbouw te versnellen, met bijeenkomsten en gerichte opleidingen. Geopend op 12 oktober 2026.",
+      "wat": "Centrale plek voor praktijkkennis, werkwijzen en instrumenten om woningbouw te versnellen, met bijeenkomsten en gerichte opleidingen.",
       "url": "https://expertisecentrumwoningbouw.nl/"
     },
     {

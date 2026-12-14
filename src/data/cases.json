@@ -6,7 +6,30 @@
     "partners": "Thuisvester en Somnium",
     "woningen": 265,
     "kernpunt": "2 × 100 dagen in plaats van 4 jaar",
-    "tekst": "Thuisvester, Somnium en de gemeente pakten de planontwikkeling aan in twee trajecten van 100 dagen. De ontwikkelmanager van Thuisvester noemt vier jaar als gebruikelijke doorlooptijd voor zo’n project."
+    "tekst": "Thuisvester, Somnium en de gemeente pakten de planontwikkeling aan in twee trajecten van 100 dagen. De ontwikkelmanager van Thuisvester noemt vier jaar als gebruikelijke doorlooptijd voor zo’n project.",
+    "detail": true,
+    "bron": "Brabant Magazine nr. 68",
+    "partijen": "Thuisvester (woningcorporatie) en Somnium (ontwikkelaar)",
+    "type": "Nieuwe woonwijk",
+    "traject": "2 × 100 dagen",
+    "nadruk": "tijd",
+    "vraag": "Gemeente Rucphen, woningcorporatie Thuisvester en ontwikkelaar Somnium wilden de nieuwe wijk Rucphen Noordwest sneller ontwikkelen. Voor de planontwikkeling van zo’n project is volgens Thuisvester ongeveer vier jaar gebruikelijk.",
+    "aanpak": "Na de provinciale pilot schakelde Thuisvester zelf een Versnellingscoach in. Gemeente, corporatie en ontwikkelaar werkten samen in één ontwerpteam aan een integraal plan. De coach hielp het proces strak in te richten en zorgde voor draagvlak bij alle partijen.",
+    "resultaat": "De planontwikkeling kreeg vorm in twee trajecten van 100 dagen, in plaats van de gebruikelijke vier jaar. Dat is als indicatie circa drie jaar tijdwinst.",
+    "resultaatCijfers": [
+      {
+        "waarde": "2 × 100",
+        "label": "dagen planontwikkeling"
+      },
+      {
+        "waarde": "4 jaar",
+        "label": "gebruikelijk volgens Thuisvester"
+      },
+      {
+        "waarde": "ca. 3 jaar",
+        "label": "tijdwinst, als indicatie"
+      }
+    ]
   },
   {
     "id": "wouwse-weide",
@@ -15,7 +38,16 @@
     "partners": null,
     "woningen": 300,
     "kernpunt": "Met 100 + 200 dagen richting verkoop",
-    "tekst": "Met de 100- en 200-dagenaanpak en een Versnellingscoach zette het project grote stappen. Als alles meezit, gaan de woningen snel in de verkoop."
+    "tekst": "Met de 100- en 200-dagenaanpak en een Versnellingscoach zette het project grote stappen. Als alles meezit, gaan de woningen snel in de verkoop.",
+    "detail": true,
+    "bron": "Brabant Magazine nr. 68",
+    "type": "Nieuwbouwproject",
+    "traject": "100 + 200 dagen",
+    "nadruk": "samenwerking",
+    "vraag": "De gemeente Roosendaal wilde vaart maken met Wouwse Weide, een nieuwbouwproject van 300 woningen.",
+    "aanpak": "Het project doorliep eerst de 100-dagenaanpak en daarna de 200-dagenaanpak. Vanaf het begin zaten alle disciplines aan tafel. Partijen spraken elkaar vaker, in plaats van te mailen. Volgens de gemeente vroeg die manier van werken lef en inzet van iedereen.",
+    "resultaat": "Het project zette grote stappen. Als alles meezit, gaan de woningen snel in de verkoop. Een aandachtspunt volgens de gemeente: in dit tempo komt er weinig op papier.",
+    "resultaatCijfers": []
   },
   {
     "id": "zevenbergen-noord",
@@ -24,7 +56,17 @@
     "partners": "Van Agtmaal en Gebroeders Blokland",
     "woningen": 320,
     "kernpunt": "In korte tijd een ontwikkelvisie",
-    "tekst": "Het overleg met de gemeente kwam moeizaam op gang. Met een Versnellingscoach lag er in korte tijd een gedragen ontwikkelvisie."
+    "tekst": "Het overleg met de gemeente kwam moeizaam op gang. Met een Versnellingscoach lag er in korte tijd een gedragen ontwikkelvisie.",
+    "detail": true,
+    "bron": "Brabant Magazine nr. 68",
+    "partijen": "Van Agtmaal en Gebroeders Blokland (ontwikkelaars)",
+    "type": "Nieuwbouwproject",
+    "traject": null,
+    "nadruk": "ontwikkelvisie",
+    "vraag": "Van Agtmaal en Gebroeders Blokland ontwikkelen in Zevenbergen Noord zo’n 320 woningen. Het overleg met de gemeente Moerdijk kwam moeizaam op gang.",
+    "aanpak": "De Versnellingscoach had vooral een regisserende rol. De coach stuurde strak op gemaakte afspraken en hield alle partijen betrokken. Zo groeide ook het vertrouwen tussen de ontwikkelaars en de gemeente.",
+    "resultaat": "In korte tijd lag er een gedragen ontwikkelvisie.",
+    "resultaatCijfers": []
   },
   {
     "id": "blossem",
@@ -49,6 +91,7 @@
       "rol": "Versnellingscoach",
       "bron": "Brabant Magazine nr. 68"
     },
-    "quoteOpdrachtgever": null
+    "quoteOpdrachtgever": null,
+    "traject": null
   }
 ]
