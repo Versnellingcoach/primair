@@ -1,17 +1,18 @@
 ---
 import "../styles/global.css";
-import { site, nav, aanbod, mail, telHref, kennismaking, start, indexable, orgId, serviceId } from "../data/site";
+import { site, nav, aanbod, subsidieadvies, mail, telHref, kennismaking, start, indexable, orgId, serviceId } from "../data/site";
 
 interface Props {
   title: string;          // paginatitel zonder merknaam (homepage: volledige titel)
   description?: string;
   crumb?: string;         // naam in het kruimelpad; leeg op de homepage
+  parent?: { href: string; label: string }; // tussenstap in het kruimelpad, bijv. Aanbod
   schema?: object[];      // extra JSON-LD voor deze pagina
   noindex?: boolean;
   redirect?: string;      // verhuisde pagina: doorsturen (met behoud van #anker) naar dit pad
 }
 
-const { title, description = site.description, crumb, schema = [], noindex = false, redirect } = Astro.props;
+const { title, description = site.description, crumb, parent, schema = [], noindex = false, redirect } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
 const isHome = path === "/";
 const actief = (href: string) => path === href || path.startsWith(href + "/");
@@ -43,7 +44,8 @@ const graph = [
   ...(crumb && !noindex
     ? [{ "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
-        { "@type": "ListItem", position: 2, name: crumb, item: canonical },
+        ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.label, item: site.url + parent.href }] : []),
+        { "@type": "ListItem", position: parent ? 3 : 2, name: crumb, item: canonical },
       ] }]
     : []),
   ...schema,
@@ -87,7 +89,7 @@ const contactMail = mail("Vraag via de website");
       <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
         {nav.map((n) => n.sub ? (
           <div class="nav-groep" data-nav-groep>
-            <a href={n.href} aria-current={path === n.href ? "page" : undefined} class={actief(n.href) ? "nav-actief" : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={path === n.href ? "page" : undefined} class={actief(n.href) || n.ook?.some(actief) ? "nav-actief" : undefined}>{n.label}</a>
             <button class="nav-sub-btn" type="button" aria-expanded="false" aria-controls={`sub-${n.href.slice(1)}`}><span class="sr-only">Toon onderdelen van {n.label}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <ul class="nav-sub" id={`sub-${n.href.slice(1)}`}>
               {n.sub.map((s) => <li><a href={s.href} aria-current={actief(s.href) ? "page" : undefined}>{s.label}</a></li>)}
@@ -119,14 +121,14 @@ const contactMail = mail("Vraag via de website");
         <h2>Aanbod</h2>
         <ul>
           {aanbod.map((a) => <li><a href={a.href}>{a.naam}</a></li>)}
-          <li><a href="/#rekentool">Rekentool</a></li>
-          <li><a href="/subsidie">Subsidie en ondersteuning</a></li>
+          <li><a href={subsidieadvies.href}>{subsidieadvies.label}</a></li>
+          <li><a href="/#rekentool">Wat levert versnellen op?</a></li>
         </ul>
       </div>
       <div>
         <h2>Over</h2>
         <ul>
-          <li><a href="/cases">Cases</a></li>
+          <li><a href="/cases">Praktijkvoorbeelden</a></li>
           <li><a href="/team">Team</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/privacy">Privacy</a></li>

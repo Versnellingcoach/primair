@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import AanbodKaarten from "../../components/AanbodKaarten.astro";
 import ContactLines from "../../components/ContactLines.astro";
-import { site, mail, start } from "../../data/site";
+import { site, start, contact } from "../../data/site";
 import appartementen from "../../assets/sfeer/appartementen-in-aanbouw.jpg";
 const schema = [{
   "@type": "Service",
@@ -21,11 +21,10 @@ const themas = [
   { naam: "Besluitvorming", tekst: "Besluiten eerder en beter voorbereid op tafel, met een bestuurlijke route die past bij het tempo van de opgave." },
   { naam: "Uitvoeringskracht", tekst: "De juiste capaciteit en expertise op de juiste plek. Wat doet u zelf, wat organiseert u met partners en wat huurt u in?" },
 ];
-const mailOrganisatie = mail("Organisatie versterken", "Beste Versnellingscoach,\n\nWij willen graag bespreken hoe onze organisatie beter kan inspelen op versnelling.\n\nOrganisatie:\nWaar loopt het nu vast:\nTelefoonnummer:\n");
 ---
-<Base title="Organisaties versterken voor versnelling" crumb="Organisaties versterken" schema={schema}
+<Base title="Organisaties versterken voor versnelling" crumb="Organisaties versterken" parent={{ href: "/aanbod", label: "Aanbod" }} schema={schema}
   description="Advies en begeleiding voor gemeenten, ontwikkelaars en corporaties: samenwerking, rollen, werkprocessen en besluitvorming ingericht op versnelling.">
-  <PageHead crumb="Organisaties versterken" h1="Organisaties versterken" lead="Advies en begeleiding voor gemeenten, ontwikkelaars en woningcorporaties die hun organisatie beter willen toerusten op versnelling. Zodat sneller werken niet afhangt van één project of één persoon." image={appartementen} imageAlt="Appartementengebouw in aanbouw met bouwkraan" />
+  <PageHead crumb="Organisaties versterken" parent={{ href: "/aanbod", label: "Aanbod" }} h1="Organisaties versterken" lead="Advies en begeleiding voor gemeenten, ontwikkelaars en woningcorporaties die hun organisatie beter willen toerusten op versnelling. Zodat sneller werken niet afhangt van één project of één persoon." image={appartementen} imageAlt="Appartementengebouw in aanbouw met bouwkraan" />
 
   <section class="band" aria-labelledby="themas">
     <div class="wrap stack-lg">
@@ -67,8 +66,7 @@ const mailOrganisatie = mail("Organisatie versterken", "Beste Versnellingscoach,
         <p>We beginnen met een gesprek over uw vraag en de situatie in uw organisatie. Daarna stemmen we de vorm en omvang van advies en begeleiding af op wat u nodig hebt.</p>
         <p>Onze ervaring als onafhankelijke procesregisseur in woningbouw en gebiedsontwikkeling is daarbij het vertrekpunt.</p>
         <div class="btn-row mt">
-          <a class="btn btn-primary" href={mailOrganisatie}>Bespreek de vraag van uw organisatie</a>
-          <a class="link-cta" href={start.href}>Of neem contact op</a>
+          <a class="btn btn-primary" href={contact("organisatie")}>{start.label}</a>
         </div>
       </div>
       <ContactLines />

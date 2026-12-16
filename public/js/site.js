@@ -1,4 +1,4 @@
-// Versnellingscoach: doorverwijzing, menu, contactbolletje, kopieerknoppen en rekentool.
+// Versnellingscoach: doorverwijzing, menu, contactbolletje, kopieerknoppen en onderwerpkeuze op /contact.
 // Geen externe afhankelijkheden, geen netwerkverkeer, geen opslag.
 (function () {
   "use strict";
@@ -85,25 +85,21 @@
     } else { fallback(); }
   });
 
-  /* Rekentool: keuze uit woningstaffels. Uitkomst en mailtekst per staffel komen uit de build (data-staffel). */
-  var calc = document.querySelector("[data-calc]");
-  if (!calc) return;
-  var data;
-  try { data = JSON.parse(calc.getAttribute("data-staffel")); } catch (_) { return; }
-  var out = calc.querySelector("[data-calc-out]");
-  var geen = calc.querySelector("[data-calc-geen]");
-  var geenLink = calc.querySelector("[data-calc-geen-link]");
-  var woningen = calc.querySelector("[data-calc-woningen]");
-  var mailBtn = calc.querySelector("[data-calc-mail]");
-  function update() {
-    var gekozen = calc.querySelector('input[name="staffel"]:checked');
-    var s = gekozen && (data.staffels || []).find(function (x) { return x.id === gekozen.value; });
-    if (!s) return;
-    if (s.bedrag) { out.textContent = s.bedrag; out.hidden = false; geen.hidden = true; }
-    else { out.hidden = true; geen.hidden = false; geenLink.href = s.mail; }
-    woningen.textContent = s.woningen;
-    mailBtn.href = s.mail;
+  /* Contact: één onderwerpkeuze en één knop "Mail ons". ?onderwerp=<id> kiest vooraf. Een keuze opent nog geen mail. */
+  var keuze = document.querySelector("[data-onderwerp-keuze]");
+  if (!keuze) return;
+  var select = keuze.querySelector("select");
+  var knoppen = keuze.querySelectorAll("[data-onderwerp-mail]");
+  function toonKnop() {
+    var gekozen = select.value;
+    var gevonden = false;
+    knoppen.forEach(function (k) { if (k.getAttribute("data-onderwerp-mail") === gekozen) gevonden = true; });
+    knoppen.forEach(function (k) { k.hidden = k.getAttribute("data-onderwerp-mail") !== (gevonden ? gekozen : ""); });
   }
-  calc.querySelectorAll('input[name="staffel"]').forEach(function (r) { r.addEventListener("change", update); });
-  update();
+  var gevraagd = new URLSearchParams(window.location.search).get("onderwerp");
+  if (gevraagd) {
+    for (var i = 0; i < select.options.length; i++) { if (select.options[i].value === gevraagd) { select.selectedIndex = i; break; } }
+  }
+  select.addEventListener("change", toonKnop);
+  toonKnop();
 })();

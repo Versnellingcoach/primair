@@ -1,9 +1,20 @@
 {
-  "_toelichting": "Tijdwinst zoals Paul die aangeeft op basis van eerdere trajecten. Wordt getoond als praktijkervaring, los van de financiële staffel. Gebruik 'gemiddeld' pas als de onderbouwing beschikbaar is (zet dan gemiddeldOnderbouwd op true). Vul 'fase' in zodra bevestigd is op welke projectfase de tijdwinst betrekking heeft; die zin verschijnt dan automatisch in de toelichting. Dit is de enige plek op de site met een algemene tijdwinstclaim.",
-  "waarde": "circa 3 jaar",
-  "zin": "circa drie jaar",
-  "gemiddeldOnderbouwd": false,
-  "bron": "praktijkervaring uit meerdere trajecten",
-  "fase": "de planontwikkeling",
-  "onderbouwing": "Bij Rucphen Noordwest pakte het team de planontwikkeling aan in 2 × 100 dagen, waar 4 jaar gebruikelijk is. Vergelijkbare tijdwinst zagen we in meerdere projecten."
+  "_toelichting": "Blok 'Wat levert versnellen op?' op de homepage (#rekentool). Tijdwinst staat voorop en is gebaseerd op één praktijkcase (Rucphen Noordwest, zie src/data/cases.json). 'Circa drie jaar' is een afgeronde indicatie bij deze case, geen gemiddelde en geen gegarandeerde bouwtijd. Het rekenvoorbeeld is fictief; bedragen alleen wijzigen na akkoord van Mariken en Paul.",
+  "case": {
+    "intro": "Tijd is de grootste winst. Bij Rucphen Noordwest kostte de planontwikkeling twee keer 100 dagen. Volgens Thuisvester is vier jaar gebruikelijk.",
+    "id": "rucphen-noordwest",
+    "project": "Rucphen Noordwest",
+    "woningen": 265,
+    "fase": "de planontwikkeling",
+    "met": "2 × 100 dagen",
+    "gebruikelijk": "4 jaar",
+    "bron": "Thuisvester in Brabant Magazine nr. 68",
+    "tijdwinst": "circa 3 jaar"
+  },
+  "rekenvoorbeeld": {
+    "label": "Fictief rekenvoorbeeld voor 100 woningen",
+    "bedrag": "circa € 400.000",
+    "zin": "Door de tijdwinst van circa drie jaar bespaart u circa € 400.000 aan rente. Zo kan er ruimte ontstaan voor betaalbare woningen of extra kwaliteit.",
+    "aanname": "Uitgangspunt: € 3,35 miljoen vastgelegd kapitaal (grond, voorbereiding en interne kosten), drie jaar korter geleend tegen 4% rente. Dat is € 3.350.000 × 4% × 3 = € 402.000, bruto. Elk project is anders."
+  }
 }

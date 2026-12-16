@@ -1,12 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import Placeholder from "../../components/Placeholder.astro";
 import VideoOfBeeld from "../../components/VideoOfBeeld.astro";
 import ExtLink from "../../components/ExtLink.astro";
 import { cases, coaches, site, video, videoSchema } from "../../data/site";
 
 // Alleen cases met "detail": true in src/data/cases.json krijgen een eigen pagina.
+// Lege velden worden niet getoond: er staan geen invulblokken op de site.
 export function getStaticPaths() {
   return cases.filter((c) => c.detail).map((c) => ({ params: { id: c.id }, props: { c } }));
 }
@@ -15,11 +15,17 @@ const coach = coaches.find((x) => x.slug === c.coach);
 const nl = new Intl.NumberFormat("nl-NL");
 const kenmerken = [
   { label: "Gemeente", waarde: c.plaats },
-  { label: "Partijen", waarde: c.partijen, hint: "bijv. ontwikkelaar en corporatie" },
-  { label: "Woningen", waarde: c.woningen ? `ca. ${nl.format(c.woningen)}` : null, hint: "aantal" },
-  { label: "Type", waarde: c.type, hint: "bijv. binnenstedelijke herontwikkeling" },
-  { label: "Traject", waarde: c.start, hint: "100 of 200 dagen, en startjaar" },
+  { label: "Partijen", waarde: c.partijen ?? c.partners },
+  { label: "Woningen", waarde: c.woningen ? `ca. ${nl.format(c.woningen)}` : null },
+  { label: "Type", waarde: c.type },
+  { label: "Traject", waarde: [c.traject, c.start].filter(Boolean).join(", ") || null },
   { label: "Coach", waarde: coach?.name },
+].filter((k) => k.waarde);
+const blossemVideo = c.id === "blossem" && video("blossem");
+const verhaal = [
+  { kop: "De vraag", tekst: c.vraag },
+  { kop: "Wat de coach deed", tekst: c.aanpak ?? (c.vraag || c.resultaat ? null : c.tekst) },
+  { kop: "Wat het opleverde", tekst: c.resultaat },
 ];
 const schema = [{
   "@type": "Article",
@@ -30,11 +36,11 @@ const schema = [{
   inLanguage: "nl-NL",
 }, ...(c.id === "blossem" ? videoSchema("blossem") : [])];
 ---
-<Base title={`Case ${c.project}, ${c.plaats.replace("Gemeente ", "")}`} crumb="Cases" schema={schema}
+<Base title={`Case ${c.project}, ${c.plaats.replace("Gemeente ", "")}`} crumb={c.project} parent={{ href: "/cases", label: "Praktijkvoorbeelden" }} schema={schema}
   description={`${c.project} in ${c.plaats.replace("Gemeente ", "")}: ${c.kernpunt.toLowerCase()}. Zo werkte de Versnellingscoach in dit project.`}>
   <section class="page-head">
     <div class="wrap stack">
-      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cases">Cases</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.project}</span></nav>
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cases">Praktijkvoorbeelden</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.project}</span></nav>
       <p class="eyebrow">{c.plaats}</p>
       <h1>{c.project}</h1>
       <p class="lead">{c.kernpunt}.</p>
@@ -48,7 +54,7 @@ const schema = [{
           {kenmerken.map((k) => (
             <div>
               <dt>{k.label}</dt>
-              <dd>{k.waarde ?? <span class="ph-inline">Plaatsen tekst{k.hint ? `: ${k.hint}` : ""}</span>}</dd>
+              <dd>{k.waarde}</dd>
             </div>
           ))}
         </dl>
@@ -56,41 +62,25 @@ const schema = [{
       </aside>
 
       <div class="stack-lg case-verhaal">
-        <div class="stack">
-          <h2 class="h-card">De vraag</h2>
-          {c.vraag ? <p>{c.vraag}</p> : <Placeholder label="de vraag (60 à 100 woorden)" hint="Wat was de situatie vooraf? Waar liep het project op vast of waarom moest het sneller? Wie vroeg om een Versnellingscoach?" />}
-        </div>
+        {verhaal.filter((v) => v.tekst).map((v) => (
+          <div class="stack">
+            <h2 class="h-card">{v.kop}</h2>
+            <p>{v.tekst}</p>
+          </div>
+        ))}
 
-        <div class="stack">
-          <h2 class="h-card">De aanpak</h2>
-          {c.aanpak ? <p>{c.aanpak}</p> : <Placeholder label="de aanpak (80 à 120 woorden)" hint="Wat deed de coach concreet? Welke partijen zaten aan tafel, wat liep parallel, welke knopen werden doorgehakt?" />}
-          {video("blossem") && c.id === "blossem" ? <div class="media-small"><VideoOfBeeld /></div> : null}
-        </div>
+        {blossemVideo && <div class="media-small"><VideoOfBeeld /></div>}
 
-        <div class="stack">
-          <h2 class="h-card">Het resultaat</h2>
-          {c.resultaat ? <p>{c.resultaat}</p> : <Placeholder label="het resultaat (60 à 100 woorden)" hint="Wat ligt er nu? Bijvoorbeeld een gebiedsperspectief, ontwikkelvisie of besluit, en hoeveel sneller dan gebruikelijk." />}
-          {c.resultaatCijfers?.length ? (
-            <ul class="resultaat-cijfers">{c.resultaatCijfers.map((r: { waarde: string; label: string }) => <li><strong>{r.waarde}</strong><span>{r.label}</span></li>)}</ul>
-          ) : (
-            <div class="resultaat-cijfers">
-              <Placeholder label="cijfer 1: bijv. maanden tijdwinst" />
-              <Placeholder label="cijfer 2: bijv. aantal woningen" />
-              <Placeholder label="cijfer 3: bijv. partijen aan tafel" />
-            </div>
-          )}
-        </div>
+        {c.resultaatCijfers?.length > 0 && (
+          <ul class="resultaat-cijfers">{c.resultaatCijfers.map((r: { waarde: string; label: string }) => <li><strong>{r.waarde}</strong><span>{r.label}</span></li>)}</ul>
+        )}
 
-        <figure class="quote-blok">
-          {c.quoteOpdrachtgever ? (
-            <>
-              <blockquote class="quote"><p>“{c.quoteOpdrachtgever.tekst}”</p></blockquote>
-              <figcaption>{c.quoteOpdrachtgever.naam}, {c.quoteOpdrachtgever.rol}</figcaption>
-            </>
-          ) : (
-            <Placeholder label="quote van de opdrachtgever" hint="Eén of twee zinnen, met naam, functie en organisatie. Vraag vooraf toestemming voor publicatie." />
-          )}
-        </figure>
+        {c.quoteOpdrachtgever && (
+          <figure class="quote-blok">
+            <blockquote class="quote"><p>“{c.quoteOpdrachtgever.tekst}”</p></blockquote>
+            <figcaption>{c.quoteOpdrachtgever.naam}, {c.quoteOpdrachtgever.rol}</figcaption>
+          </figure>
+        )}
 
         {c.quote && (
           <figure class="quote-blok quote-coach">
@@ -99,11 +89,9 @@ const schema = [{
           </figure>
         )}
 
-        <div class="foto-rij">
-          <Placeholder soort="foto" label="de projectlocatie, bij voorkeur een luchtfoto (liggend, 16:9)" ratio="16 / 9" />
-          <Placeholder soort="foto" label="het team aan tafel of op de bouwplaats (liggend, 4:3)" />
-          <Placeholder soort="foto" label="het resultaat: plankaart, impressie of opgeleverde woningen (liggend, 4:3)" />
-        </div>
+        {c.bron && <p class="small muted">Bron: <ExtLink href={site.links.magazine} class="">{c.bron}</ExtLink>, Provincie Noord-Brabant.</p>}
+
+        <a class="link-cta self-start" href="/cases">Terug naar alle praktijkvoorbeelden</a>
       </div>
     </div>
   </section>

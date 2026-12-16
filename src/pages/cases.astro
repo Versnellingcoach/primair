@@ -10,13 +10,17 @@ import { site } from "../data/site";
 import bouwplaats from "../assets/beeld/bouwplaats-marleen.jpg";
 import appartementen from "../assets/sfeer/appartementen-in-aanbouw.jpg";
 ---
-<Base title="Cases: woningbouw versneld in Brabant" crumb="Cases"
+<Base title="Praktijkvoorbeelden van versnelde woningbouw" crumb="Praktijkvoorbeelden"
   description="Rucphen Noordwest, Wouwse Weide, Zevenbergen Noord en Blossem: zo versnelden gemeenten en ontwikkelaars hun woningbouw met een Versnellingscoach.">
-  <PageHead crumb="Cases" h1="Woningbouw die weer in beweging kwam" lead="Gemeenten, corporaties en ontwikkelaars in Brabant gingen u voor. Betrokkenen vertellen in Brabant Magazine nr. 68 wat de aanpak opleverde." image={appartementen} imageAlt="Appartementengebouw in aanbouw met bouwkraan" />
-  <LogoMarquee title="Opdrachtgevers en partners" />
-  <section class="band" aria-label="Cases">
+  <PageHead crumb="Praktijkvoorbeelden" h1="Woningbouw die weer in beweging kwam" lead="Gemeenten, corporaties en ontwikkelaars in Brabant gingen u voor. Betrokkenen vertellen in Brabant Magazine nr. 68 wat de aanpak opleverde." image={appartementen} imageAlt="Appartementengebouw in aanbouw met bouwkraan" />
+  <LogoMarquee />
+  <section class="band" aria-label="Praktijkvoorbeelden">
     <div class="wrap stack-lg">
       <CaseCards />
+      <div class="stack-xs">
+        <p class="small muted">Bron van de praktijkvoorbeelden: <ExtLink href={site.links.magazine} class="">Brabant Magazine nr. 68</ExtLink>, Provincie Noord-Brabant.</p>
+        <p class="small muted">Lees ook: <ExtLink href={site.links.expertisecentrum} class="">Versnellingscoach bij het Nationaal Expertisecentrum Woningbouw</ExtLink> (artikel “Woningbouwplannen veel sneller met versnellingscoach”).</p>
+      </div>
     </div>
   </section>
   <section class="band sand" aria-labelledby="bouwplaats">
@@ -26,7 +30,7 @@ import appartementen from "../assets/sfeer/appartementen-in-aanbouw.jpg";
         <p class="eyebrow">Gemeente Breda</p>
         <h2 id="bouwplaats">Van de bouwplaats</h2>
         <p>Op de bouwplaats van Blossem laat Marleen zien hoe een onafhankelijke procesregisseur gemeente, ontwikkelaar en woningcorporatie samen laat werken.</p>
-        <ExtLink href={site.links.magazine} class="link-cta self-start">Lees alle interviews in Brabant Magazine</ExtLink>
+        <a class="link-cta self-start" href="/cases/blossem">Bekijk de case Blossem</a>
       </div>
     </div>
   </section>
