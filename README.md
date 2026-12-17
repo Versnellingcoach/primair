@@ -22,7 +22,9 @@ Website van Versnellingscoach, een merk van Silver Power. Gebouwd met [Astro](ht
 | Bronlinks op /subsidie (subsidieadvies: landelijk, provinciaal, kennis; geen bedragen of termijnen) | `src/data/regelingen.json` |
 | Toepassingsgebieden "Meer dan woningbouw" (uitklapbaar zodra opgave én bijdrage zijn ingevuld) | `src/data/toepassingen.json` |
 | Credits onderaan (Silver Power, Van Gestel Digitaal) | `src/data/site.json` → `credits` |
-| Concepten trainingsvormen (nu niet gepubliceerd) | `src/data/trainingen.json` |
+| Workshop versnellingsaanpak (tekst, data, prijs) op /aanbod/opleiden-en-trainen; het meldingsblok op home verdwijnt vanzelf vanaf `meldingTot` | `src/data/workshop.json` |
+| Teller "woningen in een hogere versnelling" op home (telt op van 0) | `src/pages/index.astro` → `woningen` |
+| Concepten overige trainingsvormen (nu niet gepubliceerd) | `src/data/trainingen.json` |
 | Onderwerpen van de keuzelijst op /contact (`?onderwerp=` kiest vooraf) | `src/data/site.ts` → `onderwerpen` |
 | Teksten per pagina | `src/pages/*.astro` |
 | Kleuren, lettertype, opmaak | `src/styles/global.css` |
@@ -72,9 +74,9 @@ Alleen nodig voor ontwikkelaars: Node 22, dan `npm ci`, `npm run dev` en `npm ru
 - [x] Toestemming logo's opdrachtgevers: getekend bij het afnemen van de opdracht
 - [x] Toestemming video: afgestemd met de Provincie Noord-Brabant
 - [ ] Privacyverklaring juridisch laten toetsen
-- [ ] Domein in Vercel: `versnellingscoach.nl` als hoofddomein, `www` met 301 daarnaartoe
+- [x] Domein in Vercel: `versnellingscoach.nl` als hoofddomein, `www` met 301 daarnaartoe
 - [ ] DNS: DNSSEC aan; SPF `v=spf1 -all` en DMARC `p=reject` als het domein zelf geen mail verstuurt
-- [ ] `ALLOW_INDEXING=true` in Vercel Production
+- [x] `ALLOW_INDEXING=true` in Vercel Production
 - [ ] Headers testen op securityheaders.com en developer.mozilla.org/observatory
 - [ ] HSTS preload overwegen (hstspreload.org) als alle subdomeinen HTTPS gebruiken
 

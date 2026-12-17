@@ -1,0 +1,24 @@
+{
+  "_toelichting": "Workshop versnellingsaanpak (aangeleverd 17 december 2026). Staat op /aanbod/opleiden-en-trainen#workshop, in de keuzelijst op /contact (?onderwerp=workshop) en in het meldingsblok op de homepage. Het meldingsblok verdwijnt vanzelf vanaf 'meldingTot' (de eerste trainingsdag); de pagina zelf moet na de laatste trainingsdag met de hand worden bijgewerkt.",
+  "naam": "Workshop versnellingsaanpak",
+  "intro": "Leer wat u zelf kunt doen aan versnelling.",
+  "onderwerpen": [
+    "Wat is onze versnellingsaanpak?",
+    "Hoe werkt het?",
+    "Wat is er nodig om het succesvol te laten zijn?",
+    "Een aantal inspirerende voorbeelden"
+  ],
+  "voor": "Gemeenten, ontwikkelaars en corporaties",
+  "duur": "2 dagdelen",
+  "vorm": "Als inhousetraining bij uw organisatie of door individuele inschrijving",
+  "inschrijving": "Inschrijving voor 2027 nu geopend",
+  "meldingLabel": "Inschrijving 2027 geopend",
+  "data": [
+    { "label": "Trainingsdag 1", "datum": "2027-02-26", "tekst": "vrijdagochtend 26 februari 2027" },
+    { "label": "Trainingsdag 2", "datum": "2027-03-19", "tekst": "vrijdagochtend 19 maart 2027" }
+  ],
+  "prijs": "€ 495 per persoon",
+  "minimum": "De training vindt doorgang bij minimaal 5 inschrijvingen.",
+  "inhouse": "Op aanvraag",
+  "meldingTot": "2027-02-26"
+}

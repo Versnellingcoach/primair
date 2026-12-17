@@ -61,6 +61,21 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   check(await page.locator("#rekentool").count() === 1, "homepage: anker #rekentool bestaat nog");
   check((await page.locator("#rekentool a.btn").getAttribute("href")) === "/contact?onderwerp=project", "praktijkvoorbeeld: knop Bespreek uw project naar Contact");
   check(await page.locator("[data-calc], [data-placeholder], .ph-inline").count() === 0, "homepage: geen rekentool of invulblokken meer");
+  // Teller telt op naar het eindgetal; meldingsblok workshop verschijnt, linkt naar de trainingspagina en sluit met het kruisje
+  const tel = page.locator("[data-tel]");
+  await page.waitForFunction(() => { const el = document.querySelector("[data-tel]"); return el && el.textContent === el.dataset.tel; }, null, { timeout: 6000 }).catch(() => {});
+  check((await tel.textContent()) === (await tel.getAttribute("data-tel")), `homepage: teller eindigt op ${await tel.getAttribute("data-tel")}`);
+  const melding = page.locator("[data-melding]");
+  const meldingTot = await melding.getAttribute("data-tot");
+  if (new Date().toISOString().slice(0, 10) < meldingTot) {
+    check(await melding.isHidden(), "meldingsblok: niet over de tellerkaart zolang die in beeld is");
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await melding.waitFor({ state: "visible", timeout: 6000 }).catch(() => {});
+    check(await melding.isVisible(), "homepage: meldingsblok workshop verschijnt");
+    check((await melding.locator("a.btn").getAttribute("href")) === "/aanbod/opleiden-en-trainen#workshop", "meldingsblok: link naar de workshop");
+    await melding.locator(".melding-sluit").click();
+    check(await melding.isHidden(), "meldingsblok: sluit met het kruisje");
+  }
   // Contact: één onderwerpkeuze, voorkeuze via ?onderwerp=, een keuze opent geen mail
   await page.goto("http://localhost:4321/contact.html?onderwerp=training", { waitUntil: "networkidle" });
   const sel = page.locator("#onderwerp");
@@ -71,6 +86,8 @@ const check = (ok, wat) => { console.log(`${ok ? "CHECK OK  " : "CHECK FOUT"} ${
   await sel.selectOption("subsidie");
   check(page.url() === urlVoor && decodeURIComponent(await mailKnop.getAttribute("href")).includes("Subsidievraag"), "contact: keuze wijzigt alleen de mailknop");
   check((await page.locator('main a[href^="mailto:"].btn:visible').count()) === 1, "contact: één zichtbare mailknop in plaats van zes");
+  await page.goto("http://localhost:4321/contact.html?onderwerp=workshop", { waitUntil: "networkidle" });
+  check((await sel.inputValue()) === "workshop" && decodeURIComponent(await mailKnop.getAttribute("href")).includes("Workshop versnellingsaanpak"), "contact: ?onderwerp=workshop kiest de workshop vooraf");
   // Uitklapblokken met toetsenbord
   await page.goto("http://localhost:4321/aanbod/projecten-versnellen.html", { waitUntil: "networkidle" });
   const sum = page.locator("details.uitklap summary").first();

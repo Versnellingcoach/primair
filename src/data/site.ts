@@ -2,6 +2,7 @@ import data from "./site.json";
 import coachData from "./coaches.json";
 import caseData from "./cases.json";
 import aanbodData from "./aanbod.json";
+import workshopData from "./workshop.json";
 
 export interface Address { street: string; postalCode: string; city: string }
 export interface Video { id: string; titel: string; beschrijving: string; coach?: string; src: string; poster: string; captions?: string; duration: string; uploadDate: string; bron: string; toestemming: boolean; ondertiteling?: boolean }
@@ -33,6 +34,9 @@ export const telHref = "tel:" + site.phone.e164;
 /** De drie onderdelen van het aanbod (volgorde en teksten in aanbod.json). */
 export const aanbod = aanbodData.map((a) => ({ ...a, href: `/aanbod/${a.id}` }));
 
+/** Workshop versnellingsaanpak (teksten, data en prijs in workshop.json). */
+export const workshop = workshopData;
+
 /** Subsidieadvies hoort bij het aanbod (menu en kruimelpad), maar houdt het adres /subsidie. */
 export const subsidieadvies = { href: "/subsidie", label: "Subsidieadvies" };
 
@@ -51,6 +55,7 @@ export const onderwerpen: { id: string; label: string; subject: string; body?: s
   { id: "kennismaking", label: "Kennismaking", subject: "Kennismaking Versnellingscoach", body: "Beste Versnellingscoach,\n\nIk wil graag kennismaken.\n\nOrganisatie:\nWaar gaat het om (project, organisatie of training):\nKorte toelichting:\nTelefoonnummer:\n" },
   { id: "project", label: "Een project versnellen: 100 of 200 dagen?", subject: "Project versnellen: welk traject past?" },
   { id: "organisatie", label: "Onze organisatie versterken", subject: "Organisatie versterken" },
+  { id: "workshop", label: "Workshop versnellingsaanpak: inschrijven of meer informatie", subject: "Workshop versnellingsaanpak", body: `Beste Versnellingscoach,\n\nIk wil mij graag inschrijven voor de workshop versnellingsaanpak (${workshopData.data.map((d) => d.tekst).join(" en ")}).\nOf: ik wil graag meer informatie / een inhousetraining.\n\nNaam deelnemer(s):\nOrganisatie:\nFunctie:\nTelefoonnummer:\n` },
   { id: "training", label: "Opleiden en trainen voor ons team", subject: "Mogelijkheden opleiden en trainen" },
   { id: "subsidie", label: "Subsidieadvies", subject: "Subsidievraag", body: "Beste Versnellingscoach,\n\nWij willen graag weten welke landelijke of provinciale ondersteuning past bij ons project.\n\nOrganisatie en provincie:\nProject of vraag:\nTelefoonnummer:\n" },
   { id: "anders", label: "Een andere ruimtelijke opgave", subject: "Versnelling van een andere ruimtelijke opgave" },

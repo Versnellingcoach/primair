@@ -1,5 +1,5 @@
 {
-  "_toelichting": "CONCEPT, niet gepubliceerd (besluit A03, 11 december 2026). Het trainingsaanbod wordt uitgewerkt; tot de inhoud is bevestigd toont /aanbod/opleiden-en-trainen alleen een korte toelichting en een verwijzing naar contact. Deze teksten zijn bewaard voor later.",
+  "_toelichting": "CONCEPT, niet gepubliceerd (besluit A03, 11 december 2026). Sinds 17 december 2026 toont /aanbod/opleiden-en-trainen de workshop versnellingsaanpak (src/data/workshop.json). Deze overige trainingsvormen zijn bewaard voor later.",
   "trainingen": [
     {
       "id": "inhousetraining",

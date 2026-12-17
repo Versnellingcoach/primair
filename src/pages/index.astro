@@ -8,8 +8,11 @@ import Opbrengst from "../components/Opbrengst.astro";
 import CaseCards from "../components/CaseCards.astro";
 import VideoOfBeeld from "../components/VideoOfBeeld.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { start, subsidieadvies, videoSchema } from "../data/site";
+import { start, subsidieadvies, videoSchema, workshop } from "../data/site";
 import luchtfoto from "../assets/sfeer/bouwlocatie-luchtfoto.jpg";
+// Teller in de hero: telt bij binnenkomst op van 0 naar dit getal (public/js/site.js). Zonder JavaScript of met
+// "beweging beperken" staat het eindgetal er meteen.
+const woningen = 2500;
 ---
 <Base title="Versnellingscoach | Sneller van plan naar uitvoering" schema={videoSchema("blossem")}>
   <section class="hero dark" aria-labelledby="home-titel">
@@ -25,7 +28,7 @@ import luchtfoto from "../assets/sfeer/bouwlocatie-luchtfoto.jpg";
         </div>
       </div>
       <div class="hero-card" aria-hidden="true">
-        <p class="hero-card-num"><span class="hero-card-al">Al</span>880+<span>woningen</span></p>
+        <p class="hero-card-num"><span class="hero-card-al">&gt;</span><span class="hero-card-tel num" data-tel={woningen}>{woningen}</span><span>woningen</span></p>
         <p>in een hogere versnelling</p>
       </div>
     </div>
@@ -51,7 +54,7 @@ import luchtfoto from "../assets/sfeer/bouwlocatie-luchtfoto.jpg";
     <div class="wrap stack-lg">
       <div class="stack measure">
         <p class="eyebrow">Resultaten uit de praktijk</p>
-        <h2 id="cases-titel">Al ruim 880 woningen in een hogere versnelling</h2>
+        <h2 id="cases-titel">Meer dan {woningen} woningen in een hogere versnelling</h2>
         <p>Projecten in Noord-Brabant die met een Versnellingscoach versnelden. Die ervaring zetten we in voor opdrachtgevers in heel Nederland.</p>
       </div>
       <CaseCards limit={3} />
@@ -83,4 +86,12 @@ import luchtfoto from "../assets/sfeer/bouwlocatie-luchtfoto.jpg";
   </section>
 
   <CtaBand />
+
+  <aside class="melding" aria-labelledby="melding-titel" data-melding data-tot={workshop.meldingTot} hidden>
+    <button class="melding-sluit" type="button" aria-label="Sluit de melding over de workshop"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <p class="eyebrow">{workshop.meldingLabel}</p>
+    <p class="melding-titel" id="melding-titel">Schrijf u nu in voor onze workshop versnellen</p>
+    <p class="melding-tekst">{workshop.duur} voor {workshop.voor.toLowerCase()}.</p>
+    <a class="btn btn-primary" href="/aanbod/opleiden-en-trainen#workshop">Meer informatie</a>
+  </aside>
 </Base>

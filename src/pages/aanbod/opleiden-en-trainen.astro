@@ -3,25 +3,43 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import ContactLines from "../../components/ContactLines.astro";
 import AanbodKaarten from "../../components/AanbodKaarten.astro";
-import { contact } from "../../data/site";
-// Het trainingsaanbod wordt uitgewerkt. Tot de inhoud is bevestigd, staan er geen losse trainingsvormen op de site
-// (ook niet in de structured data). De concepten staan bewaard in src/data/trainingen.json.
+import { contact, workshop } from "../../data/site";
+// Eerste trainingsproduct: de workshop versnellingsaanpak (teksten, data en prijs in src/data/workshop.json).
+// De overige trainingsvormen zijn nog concept en staan bewaard in src/data/trainingen.json.
 ---
-<Base title="Opleiden en trainen voor teams" crumb="Opleiden en trainen" parent={{ href: "/aanbod", label: "Aanbod" }}
-  description="Praktijkgericht leren voor professionals en teams in woningbouw en gebiedsontwikkeling, met uw eigen project als vertrekpunt. Vraag naar de mogelijkheden.">
-  <PageHead crumb="Opleiden en trainen" parent={{ href: "/aanbod", label: "Aanbod" }} h1="Opleiden en trainen" lead="Praktijkgericht leren voor professionals en teams, met uw eigen project als vertrekpunt." />
+<Base title="Workshop versnellingsaanpak" crumb="Opleiden en trainen" parent={{ href: "/aanbod", label: "Aanbod" }}
+  description="Workshop versnellingsaanpak voor gemeenten, ontwikkelaars en corporaties: 2 dagdelen, inschrijving voor 2027 geopend. Ook als inhousetraining.">
+  <PageHead crumb="Opleiden en trainen" parent={{ href: "/aanbod", label: "Aanbod" }} h1="Opleiden en trainen" lead="Praktijkgericht leren voor professionals en teams bij gemeenten, ontwikkelaars en corporaties." />
 
-  <section class="band" aria-labelledby="vormen">
+  <section class="band anker" id="workshop" aria-labelledby="workshop-titel">
     <div class="wrap grid-2">
       <div class="stack">
-        <h2 id="vormen">Oefenen met uw eigen project</h2>
-        <p>Uw team oefent met een eigen project hoe u werk parallel organiseert, rollen scherp maakt en besluiten eerder voorbereidt. Zo neemt u de aanpak direct mee in de praktijk.</p>
-        <p>Neem contact met ons op voor de mogelijkheden.</p>
-        <div class="btn-row mt">
-          <a class="btn btn-primary" href={contact("training")}>Neem contact op</a>
-        </div>
+        <h2 id="workshop-titel">{workshop.naam}</h2>
+        <p class="lead">{workshop.intro}</p>
+        <h3>Wat komt aan bod?</h3>
+        <ul class="list">
+          {workshop.onderwerpen.map((o) => <li>{o}</li>)}
+        </ul>
+        <dl class="feiten">
+          <div><dt>Voor</dt><dd>{workshop.voor}</dd></div>
+          <div><dt>Duur</dt><dd>{workshop.duur}</dd></div>
+          <div><dt>Vorm</dt><dd>{workshop.vorm}</dd></div>
+        </dl>
       </div>
-      <ContactLines />
+      <aside class="inschrijving" aria-labelledby="inschrijving-titel">
+        <h3 id="inschrijving-titel">{workshop.inschrijving}</h3>
+        <dl class="feiten">
+          {workshop.data.map((d) => <div><dt>{d.label}</dt><dd><time datetime={d.datum}>{d.tekst}</time></dd></div>)}
+          <div><dt>Kosten</dt><dd>{workshop.prijs}</dd></div>
+          <div><dt>Inhousetraining</dt><dd>Kosten {workshop.inhouse.toLowerCase()}</dd></div>
+        </dl>
+        <p class="small muted">{workshop.minimum}</p>
+        <p>Neem contact met ons op voor meer informatie of om direct in te schrijven.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={contact("workshop")}>Schrijf u in</a>
+        </div>
+        <ContactLines />
+      </aside>
     </div>
   </section>
 
