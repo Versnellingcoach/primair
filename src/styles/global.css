@@ -221,8 +221,9 @@ img.head-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .fab-panel .val { font-weight: 700; color: var(--blue); }
 
 /* Meldingsblok rechtsonder op de homepage (workshop), boven het contactbolletje en onder het menu */
-.melding { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(94px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: min(330px, calc(100vw - 36px)); background: var(--white); color: var(--ink); border-radius: var(--r); border-left: 6px solid var(--orange); box-shadow: 0 16px 40px rgba(0, 20, 50, 0.3); padding: 18px 48px 20px 20px; display: grid; gap: 8px; opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
-.melding.zichtbaar { opacity: 1; transform: none; }
+.melding { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(94px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: min(330px, calc(100vw - 36px)); background: var(--white); color: var(--ink); border-radius: var(--r); border-left: 6px solid var(--orange); box-shadow: 0 16px 40px rgba(0, 20, 50, 0.3); padding: 18px 48px 20px 20px; display: grid; gap: 8px; transform: translateY(calc(100% + 120px)); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Alleen schuiven, geen doorzichtigheid: tekst heeft zo altijd volledig contrast (Lighthouse/axe) */
+.melding.zichtbaar { transform: none; }
 .melding-titel { font-weight: 700; font-size: 1.15rem; line-height: 1.25; color: var(--blue); }
 .melding-tekst { font-size: 0.95rem; color: var(--muted); }
 .melding .btn { justify-self: start; margin-top: 4px; padding: 10px 18px; }
