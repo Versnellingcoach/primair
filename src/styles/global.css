@@ -102,6 +102,10 @@ img.rounded, .rounded img { border-radius: var(--r); }
 .hero-card .hero-card-num { font-size: 2.6rem; line-height: 1; color: var(--blue); }
 .hero-card-num span { font-size: 1rem; color: var(--muted); margin-left: 6px; }
 .hero-card-num .hero-card-al { margin: 0 6px 0 0; font-size: 1.4rem; color: var(--blue); }
+/* Teller: vaste breedte zodat de kaart niet meegroeit tijdens het optellen (zie public/js/site.js) */
+.hero-card-num .hero-card-tel { display: inline-block; min-width: 4ch; margin: 0; font-size: inherit; color: inherit; text-align: right; }
+.hero-card { animation: kaart-in 0.6s ease-out 0.2s both; }
+@keyframes kaart-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 820px) { .hero::after { background: rgba(0, 45, 102, 0.9); } .hero-card { display: none; } }
 img.sfeer { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 8px; }
 .page-head.has-image .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
@@ -215,6 +219,25 @@ img.head-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .fab-panel .btn { width: 100%; }
 .fab-panel p { font-size: 0.9rem; color: var(--muted); }
 .fab-panel .val { font-weight: 700; color: var(--blue); }
+
+/* Meldingsblok rechtsonder op de homepage (workshop), boven het contactbolletje en onder het menu */
+.melding { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(94px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: min(330px, calc(100vw - 36px)); background: var(--white); color: var(--ink); border-radius: var(--r); border-left: 6px solid var(--orange); box-shadow: 0 16px 40px rgba(0, 20, 50, 0.3); padding: 18px 48px 20px 20px; display: grid; gap: 8px; opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+.melding.zichtbaar { opacity: 1; transform: none; }
+.melding-titel { font-weight: 700; font-size: 1.15rem; line-height: 1.25; color: var(--blue); }
+.melding-tekst { font-size: 0.95rem; color: var(--muted); }
+.melding .btn { justify-self: start; margin-top: 4px; padding: 10px 18px; }
+.melding-sluit { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); border-radius: 50%; cursor: pointer; }
+.melding-sluit:hover { background: var(--bluegrey); color: var(--blue); }
+@media (max-width: 640px) { .melding { padding: 14px 44px 16px 16px; gap: 6px; } .melding .eyebrow, .melding-tekst { display: none; } .melding-titel { font-size: 1.05rem; } }
+
+/* Workshop op /aanbod/opleiden-en-trainen */
+.anker { scroll-margin-top: 80px; }
+.feiten { margin: 0; display: grid; gap: 12px; }
+.feiten dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.feiten dd { margin: 2px 0 0; font-weight: 700; color: var(--blue); }
+.inschrijving { background: var(--bluegrey); border-radius: var(--r); border-left: 6px solid var(--orange); padding: 26px; display: grid; gap: 16px; align-content: start; }
+.inschrijving h3 { font-size: 1.3rem; }
+.inschrijving .contact-lines { border-top: 1px solid var(--line); padding-top: 16px; }
 
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); background: var(--blue); color: var(--white); padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 80; font-size: 0.9rem; }
 

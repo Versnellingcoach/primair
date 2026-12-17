@@ -1,4 +1,5 @@
-// Versnellingscoach: doorverwijzing, menu, contactbolletje, kopieerknoppen en onderwerpkeuze op /contact.
+// Versnellingscoach: doorverwijzing, menu, contactbolletje, kopieerknoppen, teller en meldingsblok op de homepage
+// en onderwerpkeuze op /contact.
 // Geen externe afhankelijkheden, geen netwerkverkeer, geen opslag.
 (function () {
   "use strict";
@@ -84,6 +85,60 @@
       navigator.clipboard.writeText(text).then(function () { toast("Gekopieerd"); }, fallback);
     } else { fallback(); }
   });
+
+  var rustig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Teller op de homepage: telt bij binnenkomst op van 0 naar data-tel. In de HTML staat het eindgetal al,
+     dus zonder JavaScript of met "beweging beperken" blijft dat gewoon staan. */
+  document.querySelectorAll("[data-tel]").forEach(function (el) {
+    var doel = parseInt(el.getAttribute("data-tel"), 10);
+    if (!doel || rustig || !window.requestAnimationFrame || el.offsetParent === null) return;
+    var duur = 2400, begin = null;
+    el.textContent = "0";
+    function stap(t) {
+      if (begin === null) begin = t;
+      var p = Math.min((t - begin) / duur, 1);
+      el.textContent = String(Math.round(doel * (1 - Math.pow(1 - p, 3)))); // snel beginnen, rustig uitlopen
+      if (p < 1) window.requestAnimationFrame(stap);
+    }
+    setTimeout(function () { window.requestAnimationFrame(stap); }, 700);
+  });
+
+  /* Meldingsblok rechtsonder (homepage), tot de datum in data-tot. Op grote schermen verschijnt het pas als de
+     tellerkaart in de hero uit beeld is gescrold (het zou die anders afdekken) en verdwijnt het weer als die
+     terugkomt; op kleine schermen (geen tellerkaart) kort na binnenkomst. Sluiten met het kruisje of Escape
+     is definitief voor dit paginabezoek; er wordt niets opgeslagen. */
+  var melding = document.querySelector("[data-melding]");
+  if (melding) {
+    var tot = melding.getAttribute("data-tot");
+    var nu = new Date();
+    var vandaag = nu.getFullYear() + "-" + ("0" + (nu.getMonth() + 1)).slice(-2) + "-" + ("0" + nu.getDate()).slice(-2);
+    var gesloten = false;
+    var toonMelding = function () {
+      if (gesloten || !melding.hidden) return;
+      melding.hidden = false;
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { melding.classList.add("zichtbaar"); }); });
+    };
+    var verbergMelding = function () {
+      var hadFocus = melding.contains(document.activeElement);
+      melding.classList.remove("zichtbaar"); melding.hidden = true;
+      if (hadFocus && fabBtn) fabBtn.focus();
+    };
+    var sluitMelding = function () { gesloten = true; verbergMelding(); };
+    if (!tot || vandaag < tot) {
+      var kaart = document.querySelector(".hero-card");
+      if (kaart && kaart.offsetParent !== null && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (items) {
+          if (items[0].isIntersecting) verbergMelding(); else toonMelding();
+        }).observe(kaart);
+      } else {
+        setTimeout(toonMelding, rustig ? 0 : 2800);
+      }
+      melding.querySelector(".melding-sluit").addEventListener("click", sluitMelding);
+      melding.addEventListener("keydown", function (e) { if (e.key === "Escape") { sluitMelding(); e.stopPropagation(); } });
+      if (fabBtn) fabBtn.addEventListener("click", sluitMelding);
+    }
+  }
 
   /* Contact: één onderwerpkeuze en één knop "Mail ons". ?onderwerp=<id> kiest vooraf. Een keuze opent nog geen mail. */
   var keuze = document.querySelector("[data-onderwerp-keuze]");
