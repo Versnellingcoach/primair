@@ -52,6 +52,8 @@ const graph = [
 ];
 const jsonld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 const contactMail = mail("Vraag via de website");
+// Bezoekersmeting (Vercel Web Analytics, zonder cookies): alleen op de productiesite, want het script bestaat alleen op Vercel.
+const meten = process.env.VERCEL_ENV === "production";
 ---
 <!doctype html>
 <html lang="nl-NL">
@@ -78,6 +80,7 @@ const contactMail = mail("Vraag via de website");
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/lato-bold.woff" as="font" type="font/woff" crossorigin>
   <script src="/js/site.js" defer></script>
+  {meten && <script is:inline src="/_vercel/insights/script.js" defer></script>}
   <script type="application/ld+json" set:html={jsonld} />
 </head>
 <body>

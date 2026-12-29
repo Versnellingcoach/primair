@@ -23,6 +23,7 @@ const files = walk(dist);
 const htmlFiles = files.filter((f) => f.endsWith(".html"));
 const exists = (urlPath) => {
   const clean = urlPath.split("#")[0].split("?")[0];
+  if (clean.startsWith("/_vercel/")) return true; // wordt door Vercel zelf geserveerd (bezoekersmeting)
   if (clean === "/" || clean === "") return existsSync(join(dist, "index.html"));
   const p = join(dist, decodeURIComponent(clean));
   return existsSync(p) || existsSync(p + ".html");
